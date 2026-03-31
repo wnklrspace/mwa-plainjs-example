@@ -32,10 +32,18 @@ function sendFile(filePath, response) {
 }
 
 function getRequestPath(urlPathname) {
-  const safePath = path.normalize(urlPathname).replace(/^(\.\.[/\\])+/, "");
-  const requestedPath = path.join(rootDir, safePath);
+  let decodedPath;
 
-  if (!requestedPath.startsWith(rootDir)) {
+  try {
+    decodedPath = decodeURIComponent(urlPathname);
+  } catch {
+    return null;
+  }
+
+  const requestedPath = path.resolve(rootDir, `.${decodedPath}`);
+  const allowedRoot = `${rootDir}${path.sep}`;
+
+  if (requestedPath !== rootDir && !requestedPath.startsWith(allowedRoot)) {
     return null;
   }
 
