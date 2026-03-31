@@ -20,12 +20,34 @@ The app renders a list of care services, lets you add them to a plan, and update
 
 ## Running the demo
 
+### In a browser without a server
+
 Open `index.html` directly in your browser.
 
-If you want to serve it locally instead, run:
+### On a local port
+
+This repo now includes a tiny Node server, which makes it easy to run in environments like StackBlitz.
+
+Start it with:
 
 ```bash
-python3 -m http.server 8000
+npm start
 ```
 
-Then open `http://localhost:8000`.
+By default the app runs at `http://localhost:3000`.
+
+You can also choose a different port:
+
+```bash
+PORT=4173 npm start
+```
+
+### In StackBlitz
+
+Import the folder into StackBlitz and run:
+
+```bash
+npm start
+```
+
+StackBlitz will expose the running server preview automatically.

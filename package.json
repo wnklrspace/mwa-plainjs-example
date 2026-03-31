@@ -1,0 +1,10 @@
+{
+  "name": "mwa-plainjs-example",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Plain JavaScript demo served by a tiny Node server.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}
